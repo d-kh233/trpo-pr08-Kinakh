@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+namespace App\Core;
+
 final class Router
 {
     public function __construct(
@@ -15,8 +17,10 @@ final class Router
         if ($path !== '/') {
             $path = rtrim($path, '/');
         }
+
         $method = strtoupper($httpMethod);
         $handler = $this->routes[$method][$path] ?? $this->notFoundHandler;
+
         [$target, $action] = $handler;
         $controller = is_object($target) ? $target : new $target();
         $controller->$action();
